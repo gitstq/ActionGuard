@@ -1,0 +1,36 @@
+# ActionGuard Custom Rules Configuration
+# ========================================
+# This file defines custom security rules that extend the built-in rules.
+# Place this file in your repository root and reference it with:
+#   actionguard scan . --rules actionguard.yaml
+
+rules:
+  # Example: Detect usage of a specific deprecated action
+  - id: CUSTOM001
+    name: Deprecated Action Usage
+    description: Detects usage of deprecated or sunset actions
+    severity: medium
+    pattern: "actions/heroku/deploy-heroku@v[0-9]"
+    cwe: CWE-1104
+    category: supply-chain
+    remediation: "Replace with the official Heroku deployment method or GitHub Actions deployment."
+
+  # Example: Detect debug mode enabled in production
+  - id: CUSTOM002
+    name: Debug Mode in Production
+    description: Detects debug mode or verbose logging enabled in workflows
+    severity: low
+    pattern: "ACTIONS_STEP_DEBUG.*true|NODE_DEBUG.*true|RUST_DEBUG.*true"
+    cwe: CWE-532
+    category: secrets
+    remediation: "Disable debug mode in production workflows. Debug output may expose sensitive information."
+
+  # Example: Detect insecure file permissions
+  - id: CUSTOM003
+    name: Insecure File Permissions
+    description: Detects commands that set overly permissive file permissions
+    severity: medium
+    pattern: "chmod.*777|chmod.*a\\+rwx"
+    cwe: CWE-732
+    category: configuration
+    remediation: "Use minimum required permissions (e.g., chmod 755 for directories, 644 for files)."
